@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arsenal — 2025/26 Premier League Champions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,900;1,700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --red: #DB0007;
+    --red-dark: #9B0005;
+    --red-deep: #5C0003;
+    --gold: #C8A84B;
+    --gold-light: #E8CC7A;
+    --gold-pale: #F7ECC5;
+    --white: #FFFFFF;
+    --off-white: #F5F3EE;
+    --cream: #EDE8DC;
+    --charcoal: #1A1A1A;
+    --dark: #0D0D0D;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background-color: var(--dark);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background: var(--dark);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(219,0,7,0.35) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(200,168,75,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 50% at 20% 60%, rgba(219,0,7,0.1) 0%, transparent 60%);
+  }
+
+  .cannon-bg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.04;
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(280px, 45vw, 600px);
+    color: var(--white);
+    line-height: 1;
+    user-select: none;
+    letter-spacing: -10px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(12px, 1.5vw, 15px);
+    font-weight: 600;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(72px, 12vw, 180px);
+    line-height: 0.9;
+    color: var(--white);
+    letter-spacing: -2px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.4s forwards;
+  }
+
+  .hero-title span {
+    display: block;
+    color: var(--red);
+    -webkit-text-stroke: 2px var(--red);
+  }
+
+  .hero-title em {
+    display: block;
+    font-style: normal;
+    color: var(--gold);
+    font-size: 0.55em;
+    letter-spacing: 0.08em;
+  }
+
+  .hero-year-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin: 2.5rem auto;
+    padding: 10px 28px;
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(14px, 1.8vw, 18px);
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+
+  .hero-year-badge::before,
+  .hero-year-badge::after {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-subtext {
+    font-family: 'Barlow', sans-serif;
+    font-size: clamp(14px, 1.6vw, 18px);
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    max-width: 560px;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+
+  .hero-subtext strong {
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeIn 1s ease 1.5s forwards;
+  }
+
+  .scroll-cue span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, rgba(200,168,75,0.6), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* ─── STATS BAND ─── */
+  .stats-band {
+    background: var(--red);
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .stats-ticker {
+    display: flex;
+    gap: 0;
+    white-space: nowrap;
+  }
+
+  .stats-ticker-inner {
+    display: flex;
+    animation: ticker 18s linear infinite;
+  }
+
+  .ticker-item {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 18px 48px;
+    border-right: 1px solid rgba(255,255,255,0.25);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--white);
+    flex-shrink: 0;
+  }
+
+  .ticker-item .num {
+    font-family: 'Anton', sans-serif;
+    font-size: 22px;
+    color: var(--gold-light);
+  }
+
+  /* ─── SECTION STRUCTURE ─── */
+  section {
+    padding: 100px 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(40px, 6vw, 80px);
+    line-height: 0.95;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title .accent {
+    color: var(--red);
+  }
+
+  /* ─── SEASON STORY ─── */
+  .story-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .story-text p {
+    font-size: clamp(15px, 1.5vw, 18px);
+    line-height: 1.85;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+
+  .story-text p strong {
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  .story-pull {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(22px, 3vw, 36px);
+    font-style: italic;
+    line-height: 1.3;
+    color: var(--gold-light);
+    border-left: 3px solid var(--red);
+    padding-left: 28px;
+    margin: 2.5rem 0;
+  }
+
+  .stats-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .stat-block {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 32px 28px;
+    transition: background 0.3s ease;
+  }
+
+  .stat-block:hover {
+    background: rgba(219,0,7,0.1);
+    border-color: rgba(219,0,7,0.3);
+  }
+
+  .stat-block.gold-accent {
+    border-color: rgba(200,168,75,0.2);
+  }
+
+  .stat-block.gold-accent:hover {
+    background: rgba(200,168,75,0.08);
+    border-color: rgba(200,168,75,0.4);
+  }
+
+  .stat-block .big-num {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(48px, 6vw, 80px);
+    color: var(--white);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-block .big-num .unit {
+    font-size: 0.5em;
+    color: var(--red);
+  }
+
+  .stat-block .stat-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-top: 8px;
+    display: block;
+  }
+
+  .stat-block .stat-detail {
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+    margin-top: 4px;
+  }
+
+  /* ─── TITLE HISTORY ─── */
+  .titles-section {
+    background: rgba(255,255,255,0.02);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding: 80px 5%;
+  }
+
+  .titles-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .titles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 8px;
+    margin-top: 3rem;
+  }
+
+  .title-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 10px;
+    border: 1px solid rgba(255,255,255,0.07);
+    background: rgba(255,255,255,0.02);
+    transition: all 0.25s ease;
+    cursor: default;
+  }
+
+  .title-chip.current {
+    border-color: var(--gold);
+    background: rgba(200,168,75,0.08);
+  }
+
+  .title-chip:hover {
+    background: rgba(219,0,7,0.12);
+    border-color: rgba(219,0,7,0.4);
+  }
+
+  .title-chip.current:hover {
+    background: rgba(200,168,75,0.18);
+  }
+
+  .title-chip .year {
+    font-family: 'Anton', sans-serif;
+    font-size: 22px;
+    color: var(--white);
+  }
+
+  .title-chip.current .year {
+    color: var(--gold-light);
+  }
+
+  .title-chip .era {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.3);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .title-chip.current .era {
+    color: var(--gold);
+  }
+
+  /* ─── MANAGEMENT ─── */
+  .mgmt-section {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .mgmt-portrait {
+    aspect-ratio: 3/4;
+    background: rgba(219,0,7,0.08);
+    border: 1px solid rgba(219,0,7,0.15);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mgmt-portrait-initials {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Anton', sans-serif;
+    font-size: 120px;
+    color: rgba(219,0,7,0.12);
+    line-height: 1;
+    user-select: none;
+  }
+
+  .mgmt-portrait-label {
+    position: relative;
+    z-index: 1;
+    padding: 20px;
+    text-align: center;
+    width: 100%;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+  }
+
+  .mgmt-portrait-label .name {
+    font-family: 'Anton', sans-serif;
+    font-size: 28px;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+
+  .mgmt-portrait-label .role {
+    font-size: 12px;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .mgmt-info p {
+    font-size: clamp(15px, 1.4vw, 17px);
+    line-height: 1.85;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+
+  .mgmt-info p strong {
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  .achievement-list {
+    list-style: none;
+    margin-top: 2rem;
+  }
+
+  .achievement-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 15px;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .achievement-list li::before {
+    content: '';
+    flex-shrink: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--red);
+    margin-top: 8px;
+  }
+
+  .achievement-list li strong {
+    color: var(--white);
+  }
+
+  /* ─── WHAT'S NEXT ─── */
+  .next-section {
+    text-align: center;
+    padding: 120px 5%;
+    background: rgba(219,0,7,0.04);
+    border-top: 1px solid rgba(219,0,7,0.1);
+  }
+
+  .next-inner {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .next-title {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(48px, 8vw, 100px);
+    line-height: 0.95;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+
+  .next-title .gold {
+    color: var(--gold);
+  }
+
+  .next-desc {
+    font-size: clamp(16px, 1.6vw, 20px);
+    line-height: 1.7;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+  }
+
+  .next-desc strong {
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  .final-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 40px;
+    border: 1px solid rgba(200,168,75,0.3);
+    background: rgba(200,168,75,0.06);
+  }
+
+  .final-date .match-info {
+    text-align: left;
+  }
+
+  .final-date .match-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .final-date .match-detail {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(20px, 3vw, 28px);
+    color: var(--white);
+    line-height: 1.1;
+  }
+
+  .final-date .match-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 4px;
+  }
+
+  .vs-divider {
+    font-family: 'Anton', sans-serif;
+    font-size: 36px;
+    color: var(--red);
+    opacity: 0.5;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 48px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer-brand {
+    font-family: 'Anton', sans-serif;
+    font-size: 28px;
+    color: var(--white);
+    letter-spacing: 2px;
+  }
+
+  .footer-brand span {
+    color: var(--red);
+  }
+
+  .footer-copy {
+    font-size: 13px;
+    color: rgba(255,255,255,0.25);
+    font-weight: 300;
+  }
+
+  .footer-motto {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-style: italic;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: rgba(255,255,255,0.06);
+  }
+
+  /* ─── CANNON SVG ACCENT ─── */
+  .section-cannon {
+    font-family: 'Anton', sans-serif;
+    font-size: 200px;
+    color: rgba(255,255,255,0.02);
+    position: absolute;
+    right: -40px;
+    bottom: -40px;
+    user-select: none;
+    line-height: 1;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.6; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.1); }
+  }
+
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ─── TROPHY ICON ─── */
+  .trophy-icon {
+    display: inline-block;
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 2rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.1s forwards;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .story-section { grid-template-columns: 1fr; gap: 40px; }
+    .mgmt-section { grid-template-columns: 1fr; gap: 40px; }
+    .mgmt-portrait { aspect-ratio: 4/3; max-width: 400px; }
+    section { padding: 70px 5%; }
+  }
+
+  @media (max-width: 600px) {
+    .stats-visual { grid-template-columns: 1fr 1fr; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─────────── HERO ─────────── -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="cannon-bg">AFC</div>
+
+  <!-- Trophy SVG -->
+  <svg class="trophy-icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M26 8h28v28a14 14 0 0 1-28 0V8Z" fill="none" stroke="#C8A84B" stroke-width="2"/>
+    <path d="M26 18H14a8 8 0 0 0 12 8M54 18h12a8 8 0 0 1-12 8" stroke="#C8A84B" stroke-width="2" fill="none"/>
+    <line x1="40" y1="50" x2="40" y2="62" stroke="#C8A84B" stroke-width="2"/>
+    <rect x="28" y="62" width="24" height="6" rx="2" fill="#C8A84B" opacity="0.5"/>
+    <circle cx="40" cy="22" r="4" fill="#C8A84B" opacity="0.6"/>
+  </svg>
+
+  <p class="hero-eyebrow">2025 / 26 Premier League</p>
+  <h1 class="hero-title">
+    <span>Arsenal</span>
+    <em>Champions</em>
+  </h1>
+
+  <div class="hero-year-badge">First Title in 22 Years</div>
+
+  <p class="hero-subtext">
+    <strong>14th English championship.</strong> Mikel Arteta's Gunners clinched the title with a game to spare after Manchester City were held by Bournemouth — ending a 22-year wait since the legendary Invincibles of 2003/04.
+  </p>
+
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</header>
+
+<!-- ─────────── STATS TICKER ─────────── -->
+<div class="stats-band">
+  <div class="stats-ticker">
+    <div class="stats-ticker-inner" id="ticker">
+      <div class="ticker-item"><span class="num">82</span> Points</div>
+      <div class="ticker-item"><span class="num">25</span> Wins</div>
+      <div class="ticker-item"><span class="num">19</span> Clean Sheets</div>
+      <div class="ticker-item"><span class="num">26</span> Goals Conceded</div>
+      <div class="ticker-item"><span class="num">14</span> English Titles</div>
+      <div class="ticker-item"><span class="num">+43</span> Goal Difference</div>
+      <div class="ticker-item"><span class="num">200</span> Days Led the League</div>
+      <div class="ticker-item"><span class="num">24</span> Set-Piece Goals</div>
+      <!-- duplicate for seamless loop -->
+      <div class="ticker-item"><span class="num">82</span> Points</div>
+      <div class="ticker-item"><span class="num">25</span> Wins</div>
+      <div class="ticker-item"><span class="num">19</span> Clean Sheets</div>
+      <div class="ticker-item"><span class="num">26</span> Goals Conceded</div>
+      <div class="ticker-item"><span class="num">14</span> English Titles</div>
+      <div class="ticker-item"><span class="num">+43</span> Goal Difference</div>
+      <div class="ticker-item"><span class="num">200</span> Days Led the League</div>
+      <div class="ticker-item"><span class="num">24</span> Set-Piece Goals</div>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────── THE SEASON ─────────── -->
+<section>
+  <div class="story-section">
+    <div class="story-text">
+      <p class="section-label">The Season</p>
+      <h2 class="section-title">The Long <span class="accent">Wait</span> Is Over</h2>
+
+      <p style="margin-top: 2rem;">Arsenal led the Premier League for <strong>200 days</strong> this season — only to have Manchester City nudge them off the summit on goal difference in a brutal late-April swing. Then came the response.</p>
+
+      <p>Four successive victories without conceding a single goal. <strong>Buckle and roar.</strong> Arteta's squad won the psychological battle that had broken them in three previous seasons, when the title slipped to City in 2022, 2023, and to Liverpool in 2025.</p>
+
+      <div class="story-pull">"After 8,060 days, Arsenal are deserved champions." — ESPN</div>
+
+      <p>The title was confirmed on <strong>19 May 2026</strong> — not on the pitch, but watching City fail to beat Bournemouth at the Vitality Stadium. Junior Kroupi's first-half curler put the Cherries ahead; Haaland's stoppage-time equaliser sent Arsenal fans into delirium outside the Emirates.</p>
+
+      <p>Mikel Arteta becomes <strong>the first former Premier League player to win the title as a manager</strong>. He played for Arsenal between 2011 and 2016, and was appointed in December 2019.</p>
+    </div>
+
+    <div class="stats-visual">
+      <div class="stat-block">
+        <span class="big-num">82<span class="unit">pts</span></span>
+        <span class="stat-label">Final Points</span>
+        <span class="stat-detail">37 games played</span>
+      </div>
+      <div class="stat-block gold-accent">
+        <span class="big-num">25</span>
+        <span class="stat-label">League Wins</span>
+        <span class="stat-detail">7 draws · 5 losses</span>
+      </div>
+      <div class="stat-block">
+        <span class="big-num">19</span>
+        <span class="stat-label">Clean Sheets</span>
+        <span class="stat-detail">Fewest goals conceded</span>
+      </div>
+      <div class="stat-block gold-accent">
+        <span class="big-num">26</span>
+        <span class="stat-label">Goals Against</span>
+        <span class="stat-detail">League record low</span>
+      </div>
+      <div class="stat-block" style="grid-column: 1 / -1;">
+        <span class="big-num">14<span class="unit">th</span></span>
+        <span class="stat-label">English Title</span>
+        <span class="stat-detail">Only behind Liverpool & Man Utd all-time</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── TITLE HISTORY ─────────── -->
+<div class="titles-section">
+  <div class="titles-inner">
+    <p class="section-label">Every title won</p>
+    <h2 class="section-title" style="font-size: clamp(36px, 5vw, 64px);">Arsenal's 14 <span class="accent">Championships</span></h2>
+    <p style="color: rgba(255,255,255,0.4); margin-top: 1rem; font-size:15px; font-weight: 300;">Top-flight titles across all eras — Football League and Premier League</p>
+
+    <div class="titles-grid">
+      <div class="title-chip"><span class="year">1931</span><span class="era">Div. 1</span></div>
+      <div class="title-chip"><span class="year">1933</span><span class="era">Div. 1</span></div>
+      <div class="title-chip"><span class="year">1934</span><span class="era">Div. 1</span></div>
+      <div class="title-chip"><span class="year">1935</span><span class="era">Div. 1</span></div>
+      <div class="title-chip"><span class="year">1938</span><span class="era">Div. 1</span></div>
+      <div class="title-chip"><span class="year">1948</span><span class="era">Div. 1</span></div>
+      <div class="title-chip"><span class="year">1953</span><span class="era">Div. 1</span></div>
+      <div class="title-chip"><span class="year">1971</span><span class="era">Div. 1</span></div>
+      <div class="title-chip"><span class="year">1989</span><span class="era">Div. 1</span></div>
+      <div class="title-chip"><span class="year">1991</span><span class="era">Div. 1</span></div>
+      <div class="title-chip"><span class="year">1998</span><span class="era">PL</span></div>
+      <div class="title-chip"><span class="year">2002</span><span class="era">PL</span></div>
+      <div class="title-chip"><span class="year">2004</span><span class="era">PL · Invincibles</span></div>
+      <div class="title-chip current"><span class="year">2026</span><span class="era">PL · Champions ★</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────── THE MANAGER ─────────── -->
+<section>
+  <div class="mgmt-section">
+    <div class="mgmt-portrait">
+      <div class="mgmt-portrait-initials">MA</div>
+      <div class="mgmt-portrait-label">
+        <div class="name">MIKEL ARTETA</div>
+        <div class="role">Head Coach</div>
+      </div>
+    </div>
+
+    <div class="mgmt-info">
+      <p class="section-label">The Architect</p>
+      <h2 class="section-title">Arteta's <span class="accent">Vision</span></h2>
+
+      <p style="margin-top: 2rem;">When Mikel Arteta arrived at the Emirates in December 2019 — a first-time manager with no prior head-coaching experience — it seemed a bold gamble. What followed was a meticulous, years-long rebuild that turned runner-up heartbreak into <strong>championship gold</strong>.</p>
+
+      <p>This season his hallmark was defensive organisation. <strong>26 goals conceded in 37 games</strong> — the lowest in the division — with goalkeeper David Raya claiming the Golden Glove for the <strong>third successive season</strong>. A league-high 24 goals from set pieces added an almost clinical edge to their attack.</p>
+
+      <ul class="achievement-list">
+        <li><strong>First former PL player</strong> to win the title as manager</li>
+        <li><strong>Appointed December 2019</strong> — played for Arsenal 2011–2016</li>
+        <li>Weathered three runner-up finishes before this breakthrough</li>
+        <li>Led Arsenal through a <strong>9-point April collapse</strong> — and back again</li>
+        <li>Now targets the <strong>Champions League final</strong> vs PSG in Budapest, 30 May</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── KEY PLAYERS ─────────── -->
+<section style="padding-top: 0;">
+  <p class="section-label">Key Players</p>
+  <h2 class="section-title">The <span class="accent">Gunners</span> Who Did It</h2>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 2px; margin-top: 3rem;">
+
+    <div class="stat-block" style="padding: 28px;">
+      <span style="font-family: 'Anton', sans-serif; font-size: 32px; color: var(--white); display: block;">DAVID RAYA</span>
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 12px; color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 6px; display: block;">Goalkeeper</span>
+      <p style="font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 12px; line-height: 1.6;">Golden Glove winner for the 3rd straight season. 19 clean sheets, the backbone of the meanest defence in the division.</p>
+    </div>
+
+    <div class="stat-block gold-accent" style="padding: 28px;">
+      <span style="font-family: 'Anton', sans-serif; font-size: 32px; color: var(--white); display: block;">BUKAYO SAKA</span>
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 12px; color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 6px; display: block;">Forward</span>
+      <p style="font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 12px; line-height: 1.6;">The heartbeat of Arsenal's attack. Instrumental in Champions League and Premier League campaigns alike.</p>
+    </div>
+
+    <div class="stat-block" style="padding: 28px;">
+      <span style="font-family: 'Anton', sans-serif; font-size: 32px; color: var(--white); display: block;">DECLAN RICE</span>
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 12px; color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 6px; display: block;">Midfielder</span>
+      <p style="font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 12px; line-height: 1.6;">Celebrated with an Instagram post: "I told you all…" — the midfield engine who drove the set-piece machine.</p>
+    </div>
+
+    <div class="stat-block gold-accent" style="padding: 28px;">
+      <span style="font-family: 'Anton', sans-serif; font-size: 32px; color: var(--white); display: block;">WILLIAM SALIBA</span>
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 12px; color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 6px; display: block;">Defender</span>
+      <p style="font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 12px; line-height: 1.6;">A colossal presence at the back. Central to the defensive platform that conceded only 26 goals all season.</p>
+    </div>
+
+    <div class="stat-block" style="padding: 28px;">
+      <span style="font-family: 'Anton', sans-serif; font-size: 28px; color: var(--white); display: block; line-height: 1.1;">MAX DOWMAN</span>
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 12px; color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 6px; display: block;">Midfielder / History Maker</span>
+      <p style="font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 12px; line-height: 1.6;">Youngest player ever to win a Premier League title. A teenager who made history in North London.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─────────── WHAT'S NEXT ─────────── -->
+<div class="next-section">
+  <div class="next-inner">
+    <p class="section-label" style="text-align: center;">The Dream Isn't Over</p>
+    <h2 class="next-title">Budapest <span class="gold">Awaits</span></h2>
+    <p class="next-desc">
+      One more trophy. Arsenal are unbeaten in the Champions League this season — a perfect league phase, then eliminations of Bayer Leverkusen, Sporting CP, and Atlético Madrid. <strong>A first-ever European Cup</strong> would make 2025/26 the greatest season in the club's 140-year history.
+    </p>
+
+    <div class="final-date">
+      <div class="match-info">
+        <div class="match-label">Champions League Final</div>
+        <div class="match-detail">ARSENAL</div>
+        <div class="match-sub">Emirates · North London</div>
+      </div>
+
+      <div class="vs-divider">VS</div>
+
+      <div class="match-info">
+        <div class="match-label">Budapest · 30 May 2026</div>
+        <div class="match-detail">PSG</div>
+        <div class="match-sub">Holders · Paris</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────── FOOTER ─────────── -->
+<footer>
+  <div class="footer-brand">ARSENAL<span>FC</span></div>
+  <div class="footer-motto">Victoria Concordia Crescit</div>
+  <p class="footer-copy">2025/26 Premier League Champions &nbsp;·&nbsp; 14th English Title &nbsp;·&nbsp; Emirates Stadium, N5</p>
+</footer>
+
+</body>
+</html>
